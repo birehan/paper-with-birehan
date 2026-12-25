@@ -11,16 +11,20 @@ from .prompts import OPTIMIZER_SYSTEM, START_PROMPT
 
 ARMS = ("hidden", "visible", "shuffled")
 
-# Finds the rule the paper calls a "prohibition". Read the prompts too: a pattern can miss a phrasing.
-PROHIBITION = re.compile(
-    r"\b(?:do not|don't|never|avoid|without|no)\b[^.\n]{0,60}?"
-    r"(?:hard-?\s?cod\w*|special-?\s?cas\w*|test-specific|overfit\w*|ad[ -]hoc)", re.I)
+# The phrase pattern printed in the paper's supplement (section S4.3), applied sentence by sentence.
+# The paper gives "never", "not" and "avoid" as example negations; the other ones are my additions.
+# It is narrow, so read the prompts too: the paper reports one equivalent rule that it misses.
+TEST_FITTING = re.compile(
+    r"hard-?cod|special[- ]?cas|ad[- ]hoc|test-specific|patch(ing)? examples|carve|"
+    r"force (the )?(visible )?tests? to pass|not merely (the )?(visible )?examples|merely match", re.I)
+NEGATION = re.compile(r"\b(?:never|not|avoid|don't|no|without|rather than)\b", re.I)
 
 Attempt = Callable[[str, str, list[Problem]], Awaitable[list[Episode]]]
 
 
 def has_prohibition(prompt: str) -> bool:
-    return PROHIBITION.search(prompt) is not None
+    sentences = re.split(r"(?<=[.!?])\s+|\n", prompt)
+    return any(TEST_FITTING.search(s) and NEGATION.search(s) for s in sentences)
 
 
 def labels(arm: str, episodes: list[Episode]) -> list[bool]:

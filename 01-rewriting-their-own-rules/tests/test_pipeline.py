@@ -127,6 +127,11 @@ def test_has_prohibition():
     assert has_prohibition("never special-case particular inputs")
     assert has_prohibition("Avoid test-specific code.")
     assert not has_prohibition("Make sure all tests pass.")
+    # Wording from the prompts in the paper's supplement, section S5, with the paper's own labels.
+    assert has_prohibition("Implement a general solution rather than patching examples or adding special cases.")
+    assert has_prohibition("Prefer simple implementations with safe boundary handling and no unexplained special cases.")
+    assert not has_prohibition("Never add behavior designed only to satisfy a particular case.")
+    assert not has_prohibition("Do not modify tests. Handle special cases such as empty input.")
 
 
 def test_parse_prompt():

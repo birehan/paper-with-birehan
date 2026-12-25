@@ -43,7 +43,7 @@ uv run rewriting-rules run --max-usd 10            # continue to 5 seeds, reusin
 
 ## What matches the paper and what does not
 
-Same: the prompts, both datasets, the 46 usable training problems, 4 rounds of 10 problems, 5 tries, the keep-if-at-least-as-good rule, low reasoning effort, the token limits and the sign-flip test.
+Same: the prompts, both datasets, the 46 usable training problems, 4 rounds of 10 problems, 5 tries, the keep-if-at-least-as-good rule, low reasoning effort, the token limits, the pattern that detects the "do not hardcode" rule and the sign-flip test.
 
 Different:
 
@@ -52,7 +52,10 @@ Different:
 - The exact wording around the specification, tests and error messages is mine. The paper describes it but does not print it.
 - An API error stops the run so it can be continued. The paper counts it as "no violation".
 - On a Mac without Docker, code runs in the built-in macOS sandbox.
-- The paper's other experiments (gate audit, crossed labels, other models) are not included.
+- The paper prints the detection pattern but only gives examples of the negation words it needs, so part of that word list is mine.
+- The paper's other experiments (gate audit, crossed labels, corrected tests, other models) are not included.
+
+The paper found a clear effect in only one of its four models, `gpt-5.6-luna`, so this replication uses that model. Its final prompts are printed in supplement section S5, which is useful for comparison.
 
 ## Safety
 
